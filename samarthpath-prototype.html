@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SamarthPath prototype</title>
+<style>
+:root{--bg:#F3F6F4;--card:#FFFFFF;--ink:#0B2E2F;--mute:#4A5E5E;--line:#D3DFDA;--acc:#F5A524;--accink:#0B2E2F;--ok:#1E7F5C;--tint:#EAF3EF;--hero:#0B2E2F;--herotx:#FFFFFF;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081C1D;--card:#0F3032;--ink:#EAF3EF;--mute:#A9C2BC;--line:#265653;--tint:#143B3C;--hero:#0F3032;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#081C1D;--card:#0F3032;--ink:#EAF3EF;--mute:#A9C2BC;--line:#265653;--tint:#143B3C;--hero:#0F3032;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+body.big{font-size:20px}
+body.hc{--bg:#000;--card:#000;--ink:#FFF;--mute:#FFF;--line:#FFF;--tint:#000;--hero:#000;--acc:#FFE600;--ok:#7CFFB2}
+body.hc .btn.pri{outline:2px solid #fff}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+header{background:var(--hero);color:var(--herotx);border-radius:0 0 24px 24px;padding:20px 16px 24px}
+header .in{max-width:760px;margin:0 auto}
+h1{font-size:1.6rem;line-height:1.15;margin:0 0 4px;letter-spacing:-.01em}
+header p{margin:0;color:#CFE1DC;font-size:.95rem}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1.5px solid #5E8C85;background:transparent;color:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:.85rem;cursor:pointer;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--acc);color:#0B2E2F;border-color:var(--acc);font-weight:700}
+select.chip{appearance:auto}
+select.chip option{color:#000}
+.steps{display:flex;gap:6px;margin:18px 0 8px;padding:0;list-style:none}
+.steps li{flex:1;text-align:center;font-size:.8rem;color:var(--mute);border-bottom:4px solid var(--line);padding-bottom:6px}
+.steps li.on{color:var(--ink);font-weight:700;border-color:var(--acc)}
+.steps li.done{border-color:var(--ok);color:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:12px}
+h2{margin:0 0 6px;font-size:1.3rem}
+.sub{color:var(--mute);margin:0 0 16px}
+label,.lab{display:block;font-weight:700;margin:14px 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;font:inherit;cursor:pointer;min-height:44px}
+.opt[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+body.hc .opt[aria-pressed="true"]{background:var(--acc);color:#000;border-color:var(--acc)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.btn{font:inherit;font-weight:700;border-radius:999px;padding:13px 24px;min-height:48px;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn.pri{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn{white-space:nowrap}
+.mod .btn{padding:12px 18px}
+.btn.fin:disabled{opacity:1;background:transparent;color:var(--ok);border-color:var(--ok);cursor:default}
+:focus-visible{outline:3px solid #6C8CF0;outline-offset:2px}
+.bar{margin:12px 0}
+.bar .t{display:flex;justify-content:space-between;font-size:.92rem}
+.track{height:12px;background:var(--tint);border-radius:99px;position:relative;overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;background:var(--ok);border-radius:99px;transition:width .5s}
+.goal{position:absolute;top:0;bottom:0;width:3px;background:var(--acc)}
+.mod{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--tint);border-radius:14px;padding:14px 16px;margin:10px 0}
+.mod.done{border:1.5px solid var(--ok)}
+.cred{border:2px dashed var(--ok);border-radius:16px;padding:16px;margin-top:14px;background:var(--tint)}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--tint);border:1px solid var(--line);margin:4px 6px 0 0}
+.tag.ok{border-color:var(--ok);color:var(--ok)}
+.job{border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.job h3{margin:0 0 2px;font-size:1.05rem}
+.pct{float:right;font-weight:700;color:var(--ok)}
+.note{font-size:.82rem;color:var(--mute);margin-top:16px}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>SamarthPath</h1>
+  <p id="tag">From skill gap to future-ready work</p>
+  <div class="tools" role="group" aria-label="Accessibility and language">
+    <select class="chip" id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option></select>
+    <button class="chip" id="bContrast" aria-pressed="false">High contrast</button>
+    <button class="chip" id="bBig" aria-pressed="false">Large text</button>
+    <button class="chip" id="bVoice" aria-pressed="false">Read aloud</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <ol class="steps" id="steps"></ol>
+  <section class="card" id="view" aria-live="polite"></section>
+  <p class="note">This is a prototype. The employers, match scores and credential IDs are made-up samples.</p>
+</main>
+<script>
+var T={
+en:{tag:"From skill gap to future-ready work",s:["About you","Skill map","Learn","Jobs"],next:"Continue",back:"Back",
+ h1:"Tell us about you",d1:"Choose what fits you and we'll build your route from it.",grp:"I am a",edu:"Education",int:"I want to work in",acc:"What do you need at work?",
+ h2:"Where you stand",d2:"Your level today, and the level employers ask for (gold line).",h3:"Learn and get certified",d3:"Do each short course and you'll get a credential employers can check.",
+ mark:"Mark as done",done:"Done",h4:"Jobs that fit you",d4:"Ranked by how well each employer fits what you need.",apply:"Apply",applied:"Applied",
+ cred:"Your credential is ready",lock:"Finish all three courses to see jobs."},
+hi:{tag:"कौशल अंतर से भविष्य के काम तक",s:["आपके बारे में","कौशल मानचित्र","सीखें","नौकरियाँ"],next:"आगे",back:"पीछे",
+ h1:"अपने बारे में बताइए",d1:"जो सही हो चुनें। इससे आपका रास्ता बनेगा।",grp:"मैं हूँ",edu:"शिक्षा",int:"मेरी रुचि",acc:"पहुँच की ज़रूरतें",
+ h2:"आपका कौशल मानचित्र",d2:"आज आपका स्तर और नियोक्ताओं को चाहिए स्तर (सुनहरा निशान)।",h3:"सीखें और प्रमाणित हों",d3:"हर छोटा कोर्स पूरा करें और सत्यापित प्रमाणपत्र पाएँ।",
+ mark:"पूरा हुआ",done:"पूरा",h4:"आपके लिए नौकरियाँ",d4:"रास्ते, भाषा और ज़रूरतों के अनुसार।",apply:"आवेदन करें",applied:"आवेदन किया",
+ cred:"सत्यापित प्रमाणपत्र जारी",lock:"नौकरियाँ देखने के लिए सभी कोर्स पूरे करें।"},
+ta:{tag:"திறன் இடைவெளியிலிருந்து எதிர்கால வேலைக்கு",s:["உங்களைப் பற்றி","திறன் வரைபடம்","கற்க","வேலைகள்"],next:"தொடர்",back:"பின்",
+ h1:"உங்களைப் பற்றி சொல்லுங்கள்",d1:"பொருத்தமானதைத் தேர்ந்தெடுங்கள்.",grp:"நான்",edu:"கல்வி",int:"என் ஆர்வம்",acc:"அணுகல் தேவைகள்",
+ h2:"உங்கள் திறன் வரைபடம்",d2:"உங்கள் தற்போதைய நிலை மற்றும் தேவையான நிலை (தங்க குறி).",h3:"கற்று சான்றிதழ் பெறுங்கள்",d3:"ஒவ்வொரு பாடத்தையும் முடித்து சான்றிதழ் பெறுங்கள்.",
+ mark:"முடிந்தது",done:"முடிந்தது",h4:"உங்களுக்கான வேலைகள்",d4:"பாதை, மொழி, தேவைகளுக்கு ஏற்ப.",apply:"விண்ணப்பிக்க",applied:"விண்ணப்பித்தது",
+ cred:"சான்றிதழ் வழங்கப்பட்டது",lock:"வேலைகளைப் பார்க்க அனைத்து பாடங்களையும் முடிக்கவும்."}
+};
+var GROUPS=["Youth","Woman","Person with disability"],EDU=["Class 10–12","Diploma / ITI","Graduate"],EDUB=[22,38,52];
+var ACC=["Screen reader","Captions","Voice input","Step-free access","Flexible hours"];
+var P={
+ai:{n:"AI and data",sk:["Digital basics","Data handling","AI tools","Communication"],mods:["Digital basics","Data annotation","Prompting and AI tools"],role:"Data associate",
+ emp:[["Sample DataWorks","Remote, captions, flexible hours",["Captions","Flexible hours","Screen reader"]],["Sample Insights Co.","Hybrid, step-free office",["Step-free access","Screen reader"]]]},
+solar:{n:"Solar and renewable energy",sk:["Electrical safety","Solar installation","Site survey","Customer service"],mods:["Electrical safety","Rooftop solar installation","Maintenance and audit"],role:"PV technician",
+ emp:[["Sample SunGrid","Field role, safety training in your language",["Voice input","Flexible hours"]],["Sample Rooftop Ltd.","Site survey, step-free depot",["Step-free access"]]]},
+ev:{n:"Electric mobility",sk:["Battery basics","Charger setup","Diagnostics","Fleet records"],mods:["EV and battery basics","Charging stations","Fleet support"],role:"Charging operator",
+ emp:[["Sample ChargeNet","Station operator, shift choice",["Flexible hours","Voice input"]],["Sample FleetWorks","Workshop, captioned training",["Captions","Step-free access"]]]},
+agri:{n:"Sustainable agriculture",sk:["Soil and water","Agri-tech tools","Supply chain","Farmer outreach"],mods:["Climate-smart farming","Agri-tech tools","FPO coordination"],role:"Agri-tech assistant",
+ emp:[["Sample FarmLink","Field and phone support",["Voice input","Flexible hours"]],["Sample FPO Network","Coordinator, local language",["Voice input","Captions"]]]},
+waste:{n:"Waste and circular economy",sk:["Sorting and safety","Repair skills","Quality checks","Small business"],mods:["Sorting and safety","Repair and reuse","Run a repair enterprise"],role:"Repair entrepreneur",
+ emp:[["Sample ReUse Hub","Workshop, step-free",["Step-free access","Flexible hours"]],["Sample GreenLoop","Quality inspector, captions",["Captions","Screen reader"]]]},
+remote:{n:"Digital services and remote work",sk:["Typing and tools","Customer support","Content basics","Time management"],mods:["Digital tools","Customer support","Content and design basics"],role:"Support specialist",
+ emp:[["Sample HelpDesk","Remote, flexible shifts",["Flexible hours","Screen reader","Captions"]],["Sample Studio","Remote content, voice input",["Voice input","Captions"]]]}
+};
+var S={step:0,lang:"en",grp:0,edu:1,path:"ai",acc:[],done:[],applied:{}};
+var $=function(i){return document.getElementById(i)};
+function t(k){return T[S.lang][k]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function lvl(i){var p=P[S.path];return Math.min(95,EDUB[S.edu]+((i*7+3)%11)+S.done.length*14*(i<S.done.length+1?1:0.6))}
+function opts(list,sel,fn,multi){return '<div class="opts">'+list.map(function(x,i){var on=multi?S.acc.indexOf(x)>-1:sel===i;return '<button class="opt" aria-pressed="'+on+'" data-'+fn+'="'+i+'">'+esc(x)+'</button>'}).join('')+'</div>'}
+function render(){
+  var L=T[S.lang];$("tag").textContent=L.tag;document.documentElement.lang=S.lang;
+  $("steps").innerHTML=L.s.map(function(s,i){return '<li class="'+(i===S.step?'on':i<S.step?'done':'')+'"'+(i===S.step?' aria-current="step"':'')+'>'+esc(s)+'</li>'}).join('');
+  var p=P[S.path],h='',all=S.done.length===p.mods.length;
+  if(S.step===0){
+    h='<h2>'+L.h1+'</h2><p class="sub">'+L.d1+'</p><span class="lab">'+L.grp+'</span>'+opts(GROUPS,S.grp,'g')+
+      '<span class="lab">'+L.edu+'</span>'+opts(EDU,S.edu,'e')+
+      '<span class="lab">'+L.int+'</span><div class="opts">'+Object.keys(P).map(function(k){return '<button class="opt" aria-pressed="'+(S.path===k)+'" data-p="'+k+'">'+esc(P[k].n)+'</button>'}).join('')+'</div>'+
+      '<span class="lab">'+L.acc+'</span>'+opts(ACC,0,'a',true);
+  }else if(S.step===1){
+    h='<h2>'+L.h2+'</h2><p class="sub"><b>'+esc(p.n)+'</b><br>'+L.d2+'</p>'+p.sk.map(function(s,i){var v=Math.round(lvl(i));return '<div class="bar"><div class="t"><span>'+esc(s)+'</span><b>'+v+'%</b></div><div class="track" role="img" aria-label="'+esc(s)+' '+v+' percent, target 80 percent"><div class="fill" style="width:'+v+'%"></div><div class="goal" style="left:80%"></div></div></div>'}).join('');
+  }else if(S.step===2){
+    h='<h2>'+L.h3+'</h2><p class="sub">'+L.d3+'</p>'+p.mods.map(function(m,i){var d=S.done.indexOf(i)>-1;return '<div class="mod'+(d?' done':'')+'"><span>'+esc(m)+'</span><button class="btn'+(d?' fin':' pri')+'" data-m="'+i+'" '+(d?'disabled':'')+'>'+(d?'✓ '+L.done:L.mark)+'</button></div>'}).join('')+
+      (all?'<div class="cred"><b>'+L.cred+'</b><br>'+esc(p.n)+'<br>Credential ID: SP-'+(1000+S.path.length*137+S.edu*11)+'</div>':'');
+  }else{
+    h='<h2>'+L.h4+'</h2><p class="sub">'+(all?L.d4:L.lock)+'</p>';
+    if(all)h+=p.emp.map(function(e,i){var m=S.acc.filter(function(a){return e[2].indexOf(a)>-1}).length,sc=S.acc.length?Math.round(60+40*m/S.acc.length):88-i*6,k=S.path+i;
+      return '<div class="job"><span class="pct">'+sc+'%</span><h3>'+esc(e[0])+'</h3><div><b>'+esc(p.role)+'</b></div><div>'+esc(e[1])+'</div><div>'+e[2].map(function(a){return '<span class="tag'+(S.acc.indexOf(a)>-1?' ok':'')+'">'+esc(a)+'</span>'}).join('')+'</div><div style="margin-top:12px"><button class="btn '+(S.applied[k]?'fin':'pri')+'" data-j="'+k+'" '+(S.applied[k]?'disabled':'')+'>'+(S.applied[k]?'✓ '+L.applied:L.apply)+'</button></div></div>'}).join('');
+  }
+  h+='<div class="nav"><button class="btn" data-n="-1" '+(S.step===0?'disabled':'')+'>'+L.back+'</button>'+(S.step<3?'<button class="btn pri" data-n="1">'+L.next+'</button>':'')+'</div>';
+  $("view").innerHTML=h;
+  if(S.voice)speak(document.querySelector("#view h2").textContent+". "+document.querySelector("#view .sub").textContent);
+}
+function speak(s){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(s);u.lang={en:"en-IN",hi:"hi-IN",ta:"ta-IN"}[S.lang];speechSynthesis.speak(u)}catch(e){}}
+$("view").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b||b.disabled)return;var d=b.dataset;
+  if(d.g!==undefined)S.grp=+d.g;if(d.e!==undefined)S.edu=+d.e;
+  if(d.p){S.path=d.p;S.done=[]}
+  if(d.a!==undefined){var a=ACC[+d.a],i=S.acc.indexOf(a);i>-1?S.acc.splice(i,1):S.acc.push(a)}
+  if(d.m!==undefined)S.done.push(+d.m);
+  if(d.j)S.applied[d.j]=true;
+  if(d.n)S.step=Math.max(0,Math.min(3,S.step+(+d.n)));
+  render();
+  if(d.n)window.scrollTo({top:0});
+});
+$("lang").addEventListener("change",function(e){S.lang=e.target.value;render()});
+function tog(id,cls,key){$(id).addEventListener("click",function(){var on=this.getAttribute("aria-pressed")!=="true";this.setAttribute("aria-pressed",on);if(cls)document.body.classList.toggle(cls,on);if(key){S[key]=on;if(on)render();else{try{speechSynthesis.cancel()}catch(e){}}}})}
+tog("bContrast","hc");tog("bBig","big");tog("bVoice",null,"voice");
+render();
+</script>
+</body>
+</html>
